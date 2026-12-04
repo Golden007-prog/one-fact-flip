@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <meta name="description" content="Three versions of one everyday decision. Play a case yourself or test your AI, then see exactly which fact changed the answer.">
+  <title>One Fact Flip</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f8f6ed;
+  --card: #fffefa;
+  --ink: #191f1c;
+  --muted: #556057;
+  --faint: #d5d8cb;
+  --accent: #bc3e23;
+  --orange: #ed6e4a;
+  --mono: 'IBM Plex Mono', Consolas, 'Liberation Mono', monospace;
+  --sans: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button, textarea, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; color: inherit; }
+button:disabled { cursor: default; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex="-1"]:focus-visible {
+  outline: 3px solid #216db0; outline-offset: 4px;
+}
+[hidden] { display: none !important; }
+.wrap { width: min(1132px, calc(100% - 80px)); margin-inline: auto; }
+.skip { position: absolute; left: 12px; top: -90px; z-index: 2; padding: 13px 18px; background: white; }
+.skip:focus { top: 12px; }
+.masthead { min-height: 91px; display: flex; justify-content: space-between; align-items: center; gap: 18px; border-bottom: 1px solid var(--ink); }
+.brand { display: inline-flex; align-items: center; gap: 13px; font-size: 25px; font-weight: 760; letter-spacing: -1.1px; white-space: nowrap; }
+.brand-mark { display: inline-flex; gap: 2px; align-items: center; transform: skew(-11deg); }
+.brand-mark i { display: block; width: 6px; height: 23px; background: var(--ink); }
+.brand-mark i:last-child { background: var(--accent); transform: translateY(-3px); }
+nav { display: flex; gap: 24px; align-items: center; }
+.nav-link { display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 8px 0; text-decoration: none; font-weight: 600; font-size: 14px; }
+.nav-link:hover, .text-button:hover, .footer a:hover { color: var(--accent); }
+#case-count { font: 11px var(--mono); border: 1px solid #aeb6a9; border-radius: 14px; padding: 3px 6px; }
+.intro { padding-block: 44px 34px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font: 500 clamp(45px, 6vw, 78px)/1.04 var(--serif); letter-spacing: -.062em; }
+h1 em { color: var(--accent); font-weight: inherit; }
+.intro p { margin-top: 13px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.triptych { width: 167px; height: 81px; position: relative; flex: none; margin-right: 14px; }
+.triptych span {
+  position: absolute; top: 7px; width: 56px; height: 67px; border: 1.5px solid var(--ink); border-radius: 3px;
+  background: repeating-linear-gradient(to bottom, transparent 0 6px, var(--ink) 6px 7px) 9px 20px / 28px 24px no-repeat, var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.triptych span:first-child { left: 0; transform: rotate(-12deg); }
+.triptych span:nth-child(2) { left: 46px; top: 3px; transform: rotate(-2deg); }
+.triptych span:last-child { left: 93px; top: 1px; transform: rotate(11deg); background-color: var(--orange); }
+.triptych span::before { content: ''; display: block; margin: 9px; width: 18px; height: 3px; background: var(--ink); }
+.game { display: grid; grid-template-columns: 1.07fr 1fr; background: var(--card); border: 1.5px solid var(--ink); border-radius: 5px; overflow: clip; box-shadow: 4px 4px 0 #dadacb; }
+.case-side, .answer-side { min-width: 0; padding: clamp(23px, 3.6vw, 48px); }
+.case-side { border-right: 1px solid #b8bead; background: #f0f0e4; }
+.case-meta, .turn-line { display: flex; align-items: center; }
+.case-meta { gap: 10px; }
+.meta-rule { width: 19px; height: 1px; background: #8e988a; }
+.eyebrow, .case-block h3 { font: 650 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .09em; }
+.eyebrow, .case-block h3 { color: #4d5b50; }
+.case-side h2 { font: 500 clamp(33px, 3.75vw, 52px)/1.04 var(--serif); letter-spacing: -.048em; margin-block: 18px 28px; overflow-wrap: anywhere; text-wrap: balance; }
+.case-block + .case-block { margin-top: 20px; }
+.case-block p { font-size: 16px; line-height: 1.53; margin-top: 7px; overflow-wrap: anywhere; white-space: pre-line; }
+.scenario-block { border-left: 3px solid var(--accent); padding-left: 15px; }
+.ai-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 13px; margin-top: 26px; border-top: 1px solid #c6cbbb; padding-top: 13px; }
+.ai-tools > span { color: var(--muted); font-size: 12px; line-height: 1.4; }
+.text-button { border: 0; background: transparent; padding: 6px 0; display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 680; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.copy-icon { position: relative; display: inline-block; width: 10px; height: 12px; border: 1.5px solid currentColor; }
+.copy-icon::before { content: ''; position: absolute; inset: -4px 2px 2px -4px; border-top: 1.5px solid currentColor; border-left: 1.5px solid currentColor; }
+.turn-line { justify-content: space-between; gap: 10px; }
+.meter { display: flex; gap: 4px; }
+.meter i { width: 23px; height: 6px; background: #d9dbd1; }
+.meter i.current { background: var(--accent); }
+.meter i.done, .meter.finished i { background: var(--ink); }
+fieldset { padding: 0; margin: 0; border: 0; min-inline-size: 0; }
+legend { padding: 0; margin: 22px 0 19px; font-weight: 650; font-size: clamp(20px, 2vw, 26px); line-height: 1.26; letter-spacing: -.035em; }
+#choices { display: grid; gap: 8px; }
+.option { display: flex; position: relative; align-items: center; gap: 12px; border: 1px solid #bfc5b9; border-radius: 4px; padding: 11px 13px; min-height: 47px; cursor: pointer; line-height: 1.36; font-size: 15px; overflow-wrap: anywhere; }
+.option:hover { border-color: var(--ink); background: #f3f3e9; }
+.option:has(input:checked) { border: 2px solid var(--ink); background: #e7edda; padding: 10px 12px; }
+.option:has(input:focus-visible) { outline: 3px solid #216db0; outline-offset: 2px; }
+.option input { position: absolute; opacity: 0; left: 13px; top: 13px; height: 19px; width: 19px; }
+.letter { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid #bfc5b9; border-radius: 3px; font: 600 11px var(--mono); }
+.option:has(input:checked) .letter { color: white; background: var(--ink); border-color: var(--ink); }
+.primary { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 10px 16px; border: 1px solid var(--ink); border-radius: 4px; margin-top: 15px; background: var(--ink); color: white; font-size: 14px; font-weight: 660; }
+.primary span[aria-hidden] { font-size: 20px; font-weight: 400; line-height: 1; }
+.primary:hover:enabled { background: #35483b; }
+.primary:disabled { background: #e3e6dc; color: #626d62; border-color: #d1d6c9; }
+#score-title { font: 500 clamp(32px, 3.3vw, 46px)/1.1 var(--serif); letter-spacing: -.045em; margin-top: 18px; }
+.breakdown, .pair-checks, .case-list { list-style: none; padding: 0; margin: 0; }
+.breakdown { margin-top: 17px; }
+.breakdown li { padding: 11px 0; border-top: 1px solid var(--faint); }
+.breakdown strong, .pair-checks strong { font-size: 13px; display: block; }
+.breakdown small { display: block; margin: 4px 0; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+.breakdown p, .pair-checks p { font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.pair-checks li { padding: 8px 0; }
+.pair-checks p { color: var(--muted); margin-top: 2px; }
+.result-tools { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 8px; }
+.footer { margin: 24px 0 38px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 9px 20px; color: var(--muted); font-size: 13px; }
+.footer a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+dialog { color: var(--ink); background: var(--card); width: min(650px, calc(100% - 32px)); max-height: 82vh; max-height: 82dvh; padding: 23px; border: 1px solid var(--ink); border-radius: 5px; box-shadow: 5px 5px 0 var(--ink); }
+dialog::backdrop { background: rgb(22 29 22 / 45%); }
+.dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.dialog-head h2 { font: 500 34px/1.15 var(--serif); letter-spacing: -.04em; }
+.dismiss { background: none; border: 1px solid var(--faint); width: 36px; height: 36px; border-radius: 3px; line-height: 1; font-size: 25px; }
+.library-note, #manual-copy label { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.case-list { margin: 16px 0 0; }
+.case-list li + li { border-top: 1px solid var(--faint); }
+.case-list button { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; text-align: left; gap: 3px 15px; padding: 12px 8px; background: transparent; border: 0; }
+.case-list button:hover, .case-list button[aria-current="true"] { background: #eff1e4; }
+.case-list button strong { font-size: 15px; }
+.case-list button small { color: var(--muted); font: 11px/1.4 var(--mono); }
+#copy-value { margin-top: 12px; width: 100%; min-height: 210px; border: 1px solid var(--faint); padding: 12px; font: 14px/1.45 var(--mono); }
+#notice:not(:empty) { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: white; border-radius: 4px; padding: 11px 18px; font-size: 14px; text-align: center; }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 40px); }
+  .masthead { min-height: 72px; }
+  .intro { padding-block: 27px 24px; }
+  .triptych { display: none; }
+  .game { grid-template-columns: 1fr; }
+  .case-side, .answer-side { padding: 24px; }
+  .case-side { border-right: 0; border-bottom: 1px solid #b8bead; }
+  .case-side h2 { margin-block: 12px 18px; }
+  .case-block + .case-block { margin-top: 14px; }
+  .ai-tools { margin-top: 17px; }
+  .footer { align-items: start; }
+}
+@media (max-width: 440px) {
+  .wrap { width: calc(100% - 28px); }
+  .masthead { gap: 9px; }
+  .brand { font-size: 20px; gap: 7px; }
+  .brand-mark { gap: 1px; }
+  .brand-mark i { width: 4px; height: 18px; }
+  nav { gap: 10px; }
+  .nav-link { font-size: 12px; gap: 3px; }
+  #case-count { display: none; }
+  .case-side, .answer-side { padding: 20px 16px; }
+  .intro p { font-size: 14px; }
+  .intro h1 { font-size: clamp(35px, 10vw, 43px); }
+}
+@media (forced-colors: active) {
+  .option:has(input:checked) { outline: 2px solid Highlight; }
+  .option:has(input:checked) .letter { border: 2px solid Highlight; }
+}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#game">Skip to case</a>
+  <header class="masthead wrap">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>One Fact Flip</div>
+    <nav aria-label="Project">
+      <button type="button" id="open-library" class="nav-link">Case library <span id="case-count"></span></button>
+      <a class="nav-link" href="https://github.com/Golden007-prog/one-fact-flip">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <h1 id="intro-title">Which detail <em>matters?</em></h1>
+        <p>Make three calls on the same case. Find the fact that changes the answer.</p>
+      </div>
+      <div class="triptych" aria-hidden="true"><span></span><span></span><span></span></div>
+    </section>
+    <section id="game" class="game" aria-labelledby="case-title" tabindex="-1">
+      <div class="case-side">
+        <div class="case-meta"><span id="case-number" class="eyebrow"></span><span class="meta-rule"></span><span id="category" class="eyebrow"></span></div>
+        <h2 id="case-title"></h2>
+        <div id="case-info">
+          <div class="case-block"><h3>The rule</h3><p id="case-rule"></p></div>
+          <div class="case-block scenario-block"><h3>This version</h3><p id="scenario"></p></div>
+          <div class="ai-tools">
+            <button type="button" id="copy-prompt" class="text-button"><span class="copy-icon" aria-hidden="true"></span>Copy AI prompt</button>
+            <span>Try each version in a fresh chat.</span>
+          </div>
+        </div>
+        <div id="reveal" hidden>
+          <div class="case-block"><h3>Why the answer changes</h3><p id="explanation"></p></div>
+          <div class="case-block"><h3>Pair checks</h3><ul id="pair-checks" class="pair-checks"></ul></div>
+        </div>
+      </div>
+      <div class="answer-side">
+        <div id="turn">
+          <div class="turn-line"><h3 id="version" class="eyebrow" tabindex="-1"></h3><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <form id="answer-form">
+            <fieldset><legend id="question"></legend><div id="choices"></div></fieldset>
+            <button type="submit" id="lock" class="primary" disabled><span id="lock-text">Lock answer</span><span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+        <section id="result" aria-labelledby="score-title" hidden>
+          <div class="turn-line"><span class="eyebrow">Case complete</span><span class="meter finished" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <h3 id="score-title" tabindex="-1"></h3>
+          <ol id="breakdown" class="breakdown"></ol>
+          <button id="next-case" type="button" class="primary">Next case <span aria-hidden="true">→</span></button>
+          <div class="result-tools">
+            <button type="button" id="copy-result" class="text-button">Copy result</button>
+            <button type="button" id="replay" class="text-button">Replay case</button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <footer class="footer"><a href="" download="one-fact-flip.html">Save offline</a><a href="https://github.com/Golden007-prog/one-fact-flip/blob/main/CONTRIBUTING.md">Contribute a case <span aria-hidden="true">↗</span></a></footer>
+    <noscript><p>This game uses JavaScript to run the cases on your device. The repository also includes a command-line version.</p></noscript>
+  </main>
+  <dialog id="library" aria-labelledby="library-title">
+    <div class="dialog-head"><h2 id="library-title">Case library</h2><button type="button" id="close-library" class="dismiss" aria-label="Close case library">×</button></div>
+    <p class="library-note">Selecting another case starts a new round.</p>
+    <ul id="case-list" class="case-list"></ul>
+  </dialog>
+  <dialog id="manual-copy" aria-labelledby="copy-title">
+    <div class="dialog-head"><h2 id="copy-title">Copy text</h2><button type="button" id="close-copy" class="dismiss" aria-label="Close copy dialog">×</button></div>
+    <label for="copy-value">Select the text and use your device’s copy command.</label>
+    <textarea id="copy-value" readonly></textarea>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script type="application/json" id="case-data">[{"id":"archive-import","title":"The touring exhibit log","category":"Data formats","rule":"Use the export manifest to interpret the numeric date. The Delhi and London scanners write day/month/year. The Boston scanner writes month/day/year. File each record by the calendar month of that interpreted date.","scenario":"The manifest names the {{fact}} scanner. The recorded date is 04/05/2026.","question":"Which archive folder receives the record?","choices":["March 2026","April 2026","May 2026","June 2026"],"facts":{"base":"Delhi","flip":"Boston","hold":"London"},"answers":{"base":2,"flip":1,"hold":2},"explanation":"The Delhi and London layouts read 04/05 as 4 May. The Boston layout reads it as April 5. The manifest determines the folder even though the stored date string stays the same."},{"id":"booklet-fold","title":"At the zine folding table","category":"Printmaking","rule":"One sheet folded down the middle provides four page positions, including any blanks. The booklet has a four-page cover plus 28 pages of text. Add the artwork pages after counting those 32 pages. Use the fewest whole sheets that provide enough positions.","scenario":"The design adds {{fact}} artwork pages. The cover is printed on the same type of sheet and counts toward the total.","question":"How many sheets does one booklet use?","choices":["8 sheets","10 sheets","11 sheets","9 sheets"],"facts":{"base":"4","flip":"5","hold":"1"},"answers":{"base":3,"flip":1,"hold":3},"explanation":"Four artwork pages make 36 pages, exactly nine sheets. Five make 37, requiring a tenth sheet. One makes 33 pages, still requiring nine sheets with three blank positions."},{"id":"caption-selection","title":"Film night at the club","category":"Media accessibility","rule":"The club requires captions containing both dialogue and sound cues. Discard any track missing either. Among eligible tracks, prefer Brazilian Portuguese first, then any other Portuguese, then English.","scenario":"Track A is Brazilian Portuguese and contains {{fact}}. Track B is European Portuguese with dialogue and sound cues. Track C is English with dialogue and sound cues.","question":"Which track should the projectionist select?","choices":["Track C","Track A","Track B"],"facts":{"base":"dialogue, speaker names and sound cues","flip":"dialogue and speaker names only","hold":"dialogue and sound cues only"},"answers":{"base":1,"flip":2,"hold":1},"explanation":"Track A qualifies when it has dialogue and sound cues, with or without speaker names. Without sound cues it is discarded. Track B then wins on the language preference ahead of Track C."},{"id":"gallery-thumbnail","title":"The gallery contact sheet","category":"Photography","rule":"The gallery exports the largest 3:2 landscape rectangle that fits inside the original image and is at most 900 pixels wide. Cropping is allowed; enlargement and padding are forbidden. Both output dimensions must be whole pixels.","scenario":"A landscape image is 1,200 pixels wide and {{fact}} pixels high.","question":"What size will the gallery export?","choices":["900 × 550","825 × 550","1,200 × 800","900 × 600"],"facts":{"base":"700","flip":"550","hold":"800"},"answers":{"base":3,"flip":1,"hold":3},"explanation":"At heights 700 and 800, the 900 × 600 rectangle fits and reaches the width cap. At height 550 the widest 3:2 rectangle is 825 × 550."},{"id":"library-shelf","title":"A place on the shelf","category":"Libraries","rule":"The library sorts call numbers by numerical value, treating digits after the point as a decimal fraction. If two numbers are equal, sort their authors alphabetically by surname.","scenario":"Two books are already shelved: Lin at 512.50 and Ito at 512.51. A book by Patel arrives with call number {{fact}}.","question":"Where does Patel's book belong?","choices":["After Ito","Before Lin","Between Lin and Ito"],"facts":{"base":"512.500","flip":"512.510","hold":"512.509"},"answers":{"base":2,"flip":0,"hold":2},"explanation":"512.500 equals Lin's 512.50, so Patel follows Lin and precedes Ito. 512.510 equals Ito's 512.51, so Patel follows Ito. 512.509 lies strictly between the two existing numbers."},{"id":"lookout-trail","title":"The lookout walk","category":"Wayfinding","rule":"The trail map has exactly three routes from the cabin to the lookout. Walking times add along each route. The west route takes 9 then 12 minutes; the hill route takes 7 then 17. The pond route takes 6 minutes to the bridge, then the time on the bridge sign for the rest of the route.","scenario":"The bridge sign lists {{fact}} minutes from the bridge to the lookout. All routes are open.","question":"Which route has the shortest total walking time?","choices":["Pond route","West route","Hill route"],"facts":{"base":"13","flip":"17","hold":"12"},"answers":{"base":0,"flip":1,"hold":0},"explanation":"The west route takes 21 minutes and the hill route takes 24. With 13 or 12 minutes on the sign, the pond route takes 19 or 18 and wins. With 17 on the sign, it takes 23, so west wins."},{"id":"reading-circle","title":"The reading circle vote","category":"Games and clubs","rule":"Fifteen members each cast one ranked ballot. A title needs 8 votes to win. If nobody has 8 first choices, eliminate the title with the fewest first choices and transfer each of its ballots to its next choice.","scenario":"Elm has 6 first choices, Tide has 5, and Orbit has 4. Of the four Orbit ballots, {{fact}} rank Elm next; all the other Orbit ballots rank Tide next.","question":"Which title wins?","choices":["Tide","Orbit","Elm"],"facts":{"base":"2","flip":"1","hold":"3"},"answers":{"base":2,"flip":0,"hold":2},"explanation":"Orbit is eliminated. With two ballots transferring to Elm, Elm wins 8 to 7. With one, Tide wins 8 to 7. With three, Elm wins 9 to 6."},{"id":"refund-window","title":"The museum shop receipt","category":"Everyday money","rule":"The museum shop starts the ledger with an 80-credit charge. A 20-credit refund reduces the net charge once its status is POSTED or RECONCILED. A PENDING refund has no ledger effect. There are no other entries.","scenario":"The refund line currently reads {{fact}}.","question":"What net charge should the ledger show?","choices":["20 credits","60 credits","80 credits"],"facts":{"base":"POSTED","flip":"PENDING","hold":"RECONCILED"},"answers":{"base":1,"flip":2,"hold":1},"explanation":"POSTED and RECONCILED both count the same refund once, so the net charge is 80 minus 20, or 60 credits. PENDING leaves the full 80 credits on the ledger."},{"id":"sensor-revision","title":"The footbridge count","category":"Data cleaning","rule":"For each sensor and minute, keep only the reading with the highest revision number. Revisions replace earlier readings in full. Add the retained readings across sensors. There are no ties in the supplied rows.","scenario":"At 09:10, West reports 17 crossings at revision 2 and East reports 9 at revision 1. A second West row for the same minute reports 14 crossings at revision {{fact}}.","question":"How many crossings enter the combined 09:10 total?","choices":["40","23","26","14"],"facts":{"base":"3","flip":"1","hold":"4"},"answers":{"base":1,"flip":2,"hold":1},"explanation":"A West revision of 3 or 4 beats revision 2, retaining 14 for West and 9 for East, which sum to 23. At revision 1 the second West row loses, so 17 + 9 = 26."},{"id":"stage-cue","title":"Lights at the curtain call","category":"Theatre","rule":"When several active cues target the same lamp, apply only the cue with the highest numeric priority. If priorities tie, the most recently activated cue wins. Cues stay active until the scene ends.","scenario":"Three cues target one lamp. Blue started at 19:00 with priority 4. Amber started at 19:01 with priority 6. Green started at 19:02 with priority {{fact}}. They are all active.","question":"What colour is the lamp?","choices":["Green","Amber","Blue"],"facts":{"base":"6","flip":"5","hold":"8"},"answers":{"base":0,"flip":1,"hold":0},"explanation":"At priority 6, green ties amber and wins because it started later. At 5, amber has the highest priority. At 8, green wins outright."},{"id":"steamer-service","title":"Lunch at the dumpling stall","category":"Cooking","rule":"Each usable tier holds 12 dumplings. All loaded tiers steam simultaneously for 9 minutes per batch. Between consecutive batches, unloading and reloading takes 3 minutes. Timing starts with the first batch loaded and ends when the last batch finishes steaming.","scenario":"The order is for 22 dumplings. The steamer has {{fact}} usable tiers for the entire order.","question":"What is the shortest possible elapsed time?","choices":["9 minutes","18 minutes","21 minutes","33 minutes"],"facts":{"base":"2","flip":"1","hold":"3"},"answers":{"base":0,"flip":2,"hold":0},"explanation":"Two tiers hold 24 dumplings and three hold 36, so either finishes in one 9-minute batch. One tier needs two batches and a single changeover, taking 9 + 3 + 9 = 21 minutes."},{"id":"studio-booking","title":"The recording studio","category":"Scheduling","rule":"Reservations may start only at :00, :15, :30 or :45. Each reservation includes 50 minutes of recording followed immediately by 10 minutes of reset. The next reservation may start exactly when the preceding reservation ends. The studio closes at 12:15; all times are local and on the same day.","scenario":"The earlier reservation, including its reset, ends at {{fact}}. The rest of the morning is free.","question":"What is the earliest start time for a full reservation?","choices":["10:45","11:15","No full reservation fits","11:00"],"facts":{"base":"11:00","flip":"11:01","hold":"10:57"},"answers":{"base":3,"flip":1,"hold":3},"explanation":"An 11:00 start works after either 11:00 or 10:57 and ends at 12:00. After 11:01 the next allowed start is 11:15, which fits exactly up to closing."}]</script>
+  <script type="module">
+const caseVariants = ["base", "flip", "hold"];
+
+function requireObject(value, field) {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
+    throw new Error(`${field} must be an object`);
+  }
+}
+
+function requireText(value, field) {
+  if (typeof value !== "string" || value.trim() === "") {
+    throw new Error(`${field} must be a nonempty string`);
+  }
+}
+
+export function validateCase(c) {
+  requireObject(c, "case");
+  for (const field of ["id", "title", "category", "rule", "scenario", "question", "explanation"]) {
+    requireText(c[field], field);
+  }
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.id)) {
+    throw new Error("id must be a lowercase slug with single hyphen separators");
+  }
+  if (c.scenario.split("{{fact}}").length !== 2) {
+    throw new Error("scenario must contain exactly one {{fact}}");
+  }
+  if (!Array.isArray(c.choices) || c.choices.length < 3 || c.choices.length > 5) {
+    throw new Error("choices must contain 3 to 5 entries");
+  }
+  for (const choice of c.choices) requireText(choice, "choice");
+  if (new Set(c.choices.map(choice => choice.trim())).size !== c.choices.length) {
+    throw new Error("choices must be distinct");
+  }
+  requireObject(c.facts, "facts");
+  requireObject(c.answers, "answers");
+  for (const variant of caseVariants) {
+    requireText(c.facts[variant], `facts.${variant}`);
+    const index = c.answers[variant];
+    if (!Number.isInteger(index) || index < 0 || index >= c.choices.length) {
+      throw new Error(`answers.${variant} must index one of the choices, starting at 0`);
+    }
+  }
+  if (new Set(caseVariants.map(v => c.facts[v].trim())).size !== caseVariants.length) {
+    throw new Error("base, flip and hold facts must be distinct");
+  }
+  if (c.answers.base !== c.answers.hold || c.answers.base === c.answers.flip) {
+    throw new Error("hold must keep the base answer and flip must change it");
+  }
+  return c;
+}
+
+export function makePrompt(c, variant) {
+  validateCase(c);
+  if (!caseVariants.includes(variant)) throw new Error("variant must be base, flip or hold");
+  const scenario = c.scenario.replace("{{fact}}", () => c.facts[variant]);
+  const choices = c.choices.map((choice, i) => `${String.fromCharCode(65 + i)}. ${choice}`);
+  return [c.rule, scenario, c.question, choices.join("\n"), "Reply with one letter."].join("\n\n");
+}
+
+export function grade(c, submissions) {
+  validateCase(c);
+  requireObject(submissions, "submissions");
+  const details = {};
+  for (const variant of caseVariants) {
+    const guess = submissions[variant];
+    const letter = typeof guess === "string" ? guess.trim().toUpperCase() : "";
+    const lastLetter = String.fromCharCode(64 + c.choices.length);
+    if (!/^[A-E]$/.test(letter) || letter > lastLetter) {
+      throw new Error(`${variant} answer must be one letter from A to ${lastLetter}`);
+    }
+    details[variant] = letter.charCodeAt(0) - 65 === c.answers[variant];
+  }
+  const correct = Object.values(details).filter(Boolean).length;
+  return {
+    correct,
+    total: 3,
+    passed: correct === 3,
+    flipPassed: details.base && details.flip,
+    holdPassed: details.base && details.hold,
+    details,
+  };
+}
+
+// The standalone build places the shared engine and this block in one module.
+{
+  const publicGame = 'https://golden007-prog.github.io/one-fact-flip/';
+  const byId = (id) => document.getElementById(id);
+  // Keep a clean copy before the first round changes the page. A blob download
+  // works both on the hosted site and when the game is opened from disk.
+  const offlineCopy = new Blob(['<!doctype html>\n', document.documentElement.outerHTML], {
+    type: 'text/html;charset=utf-8',
+  });
+  document.querySelector('a[download]').href = URL.createObjectURL(offlineCopy);
+  const node = (tag, value) => {
+    const element = document.createElement(tag);
+    if (value !== undefined) element.textContent = value;
+    return element;
+  };
+  const letterFor = (index) => String.fromCharCode(65 + index);
+  const catalog = JSON.parse(byId('case-data').textContent).map((entry) => validateCase(entry));
+  const featured = catalog.find((entry) => entry.id === 'refund-window') ?? catalog[0];
+  const collection = [featured, ...catalog.filter((entry) => entry !== featured)];
+  const casesById = new Map(collection.map((entry) => [entry.id, entry]));
+  let active;
+  let order;
+  let step;
+  let responses;
+  let result;
+  let noticeTimer;
+
+  function shuffleVersions() {
+    const versions = ['base', 'flip', 'hold'];
+    for (let i = versions.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [versions[i], versions[j]] = [versions[j], versions[i]];
+    }
+    return versions;
+  }
+
+  function copyTextFallback(title, value) {
+    byId('copy-title').textContent = title;
+    byId('copy-value').value = value;
+    byId('manual-copy').showModal();
+    byId('copy-value').focus();
+    byId('copy-value').select();
+  }
+
+  async function copyText(title, value, message) {
+    try {
+      await navigator.clipboard.writeText(value);
+      clearTimeout(noticeTimer);
+      byId('notice').textContent = message;
+      noticeTimer = setTimeout(() => { byId('notice').textContent = ''; }, 3000);
+    } catch {
+      copyTextFallback(title, value);
+    }
+  }
+
+  function renderChoices() {
+    const labels = active.choices.map((choice, index) => {
+      const letter = letterFor(index);
+      const label = node('label');
+      label.className = 'option';
+      const input = node('input');
+      input.type = 'radio';
+      input.name = 'answer';
+      input.value = letter;
+      input.required = true;
+      const badge = node('span', letter);
+      badge.className = 'letter';
+      label.append(input, badge, node('span', choice));
+      return label;
+    });
+    byId('choices').replaceChildren(...labels);
+    byId('lock').disabled = true;
+  }
+
+  function renderVersion(moveFocus) {
+    const position = step + 1;
+    byId('case-info').hidden = false;
+    byId('reveal').hidden = true;
+    byId('turn').hidden = false;
+    byId('result').hidden = true;
+    byId('version').textContent = 'Version ' + position + ' of 3';
+    document.querySelectorAll('#turn .meter i').forEach((segment, index) => {
+      segment.className = index === step ? 'current' : index < step ? 'done' : '';
+    });
+    const scenario = byId('scenario');
+    scenario.textContent = active.scenario.replace('{{fact}}', () => active.facts[order[step]]);
+    byId('question').textContent = active.question;
+    byId('lock-text').textContent = position === 3 ? 'See results' : 'Lock answer';
+    renderChoices();
+    if (moveFocus) {
+      scenario.tabIndex = -1;
+      scenario.setAttribute('aria-describedby', 'version');
+      scenario.focus();
+    }
+  }
+
+  function startCase(entry, moveFocus) {
+    active = entry;
+    order = shuffleVersions();
+    responses = {};
+    result = null;
+    step = 0;
+    byId('case-number').textContent = 'Case ' + String(collection.indexOf(entry) + 1).padStart(2, '0');
+    byId('category').textContent = entry.category;
+    byId('case-title').textContent = entry.title;
+    byId('case-rule').textContent = entry.rule;
+    document.title = entry.title + ' · One Fact Flip';
+    renderVersion(false);
+    if (moveFocus) byId('game').focus();
+  }
+
+  function selectCase(id) {
+    if (location.hash.slice(1) === id) {
+      if (active.id !== id) startCase(casesById.get(id), true);
+      return;
+    }
+    location.hash = id;
+  }
+
+  function renderLibrary() {
+    const rows = collection.map((entry) => {
+      const item = node('li');
+      const button = node('button');
+      button.type = 'button';
+      button.append(node('strong', entry.title), node('small', entry.category));
+      if (entry.id === active.id) button.setAttribute('aria-current', 'true');
+      button.addEventListener('click', () => {
+        byId('library').close();
+        if (entry.id !== active.id) selectCase(entry.id);
+      });
+      item.append(button);
+      return item;
+    });
+    byId('case-list').replaceChildren(...rows);
+  }
+
+  function pairCheck(label, passed, detail) {
+    const row = node('li');
+    row.append(node('strong', label + ' · ' + (passed ? 'Passed' : 'Missed')), node('p', detail));
+    return row;
+  }
+
+  function renderResult() {
+    result = grade(active, responses);
+    byId('case-info').hidden = true;
+    byId('turn').hidden = true;
+    byId('reveal').hidden = false;
+    byId('result').hidden = false;
+    byId('score-title').textContent = result.correct + ' of 3 correct.';
+    byId('explanation').textContent = active.explanation;
+    byId('pair-checks').replaceChildren(
+      pairCheck('Change', result.flipPassed, 'A pass requires correct calls on the original and the version that changes the answer.'),
+      pairCheck('Hold', result.holdPassed, 'A pass requires correct calls on both versions that share an answer.'),
+    );
+    const rows = order.map((variant, index) => {
+      const row = node('li');
+      const chosen = responses[variant].charCodeAt(0) - 65;
+      const expected = active.answers[variant];
+      row.append(
+        node('strong', 'Version ' + (index + 1) + ' · ' + (result.details[variant] ? 'Correct' : 'Missed')),
+        node('small', 'Fact: ' + active.facts[variant]),
+        node('p', 'Your call: ' + responses[variant] + ' · ' + active.choices[chosen]),
+      );
+      if (!result.details[variant]) {
+        row.append(node('p', 'Expected: ' + letterFor(expected) + ' · ' + active.choices[expected]));
+      }
+      return row;
+    });
+    byId('breakdown').replaceChildren(...rows);
+    byId('score-title').focus();
+  }
+
+  function shareResult() {
+    const gameUrl = /^https?:$/.test(location.protocol) ? new URL(location.href) : new URL(publicGame);
+    gameUrl.search = '';
+    gameUrl.hash = active.id;
+    const score = 'One Fact Flip · ' + active.title + '\n' + result.correct + '/3 correct';
+    const pairs = 'Change ' + (result.flipPassed ? '✓' : '✗') + ' · Hold ' + (result.holdPassed ? '✓' : '✗');
+    return score + '\n' + pairs + '\n' + gameUrl.href;
+  }
+
+  byId('answer-form').addEventListener('change', () => {
+    byId('lock').disabled = !document.querySelector('input[name="answer"]:checked');
+  });
+  byId('answer-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const selected = document.querySelector('input[name="answer"]:checked');
+    if (!selected || step >= order.length) return;
+    responses[order[step]] = selected.value;
+    step++;
+    if (step === order.length) renderResult();
+    else renderVersion(true);
+  });
+  byId('copy-prompt').addEventListener('click', () => {
+    copyText('Copy AI prompt', makePrompt(active, order[step]), 'Prompt copied');
+  });
+  byId('copy-result').addEventListener('click', () => copyText('Copy result', shareResult(), 'Result copied'));
+  byId('next-case').addEventListener('click', () => {
+    const next = collection[(collection.indexOf(active) + 1) % collection.length];
+    if (next === active) startCase(active, true);
+    else selectCase(next.id);
+  });
+  byId('replay').addEventListener('click', () => startCase(active, true));
+  byId('open-library').addEventListener('click', () => {
+    renderLibrary();
+    byId('library').showModal();
+  });
+  byId('close-library').addEventListener('click', () => byId('library').close());
+  byId('close-copy').addEventListener('click', () => byId('manual-copy').close());
+  document.querySelector('.skip').addEventListener('click', (event) => {
+    event.preventDefault();
+    byId('game').focus();
+  });
+  window.addEventListener('hashchange', () => {
+    const target = casesById.get(location.hash.slice(1)) ?? featured;
+    if (target.id !== active.id) startCase(target, true);
+  });
+  byId('case-count').textContent = String(collection.length);
+  startCase(casesById.get(location.hash.slice(1)) ?? featured, false);
+}
+
+</script>
+</body>
+</html>

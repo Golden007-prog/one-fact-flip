@@ -1,0 +1,25 @@
+{
+  "id": "steamer-service",
+  "title": "Lunch at the dumpling stall",
+  "category": "Cooking",
+  "rule": "Each usable tier holds 12 dumplings. All loaded tiers steam simultaneously for 9 minutes per batch. Between consecutive batches, unloading and reloading takes 3 minutes. Timing starts with the first batch loaded and ends when the last batch finishes steaming.",
+  "scenario": "The order is for 22 dumplings. The steamer has {{fact}} usable tiers for the entire order.",
+  "question": "What is the shortest possible elapsed time?",
+  "choices": [
+    "9 minutes",
+    "18 minutes",
+    "21 minutes",
+    "33 minutes"
+  ],
+  "facts": {
+    "base": "2",
+    "flip": "1",
+    "hold": "3"
+  },
+  "answers": {
+    "base": 0,
+    "flip": 2,
+    "hold": 0
+  },
+  "explanation": "Two tiers hold 24 dumplings and three hold 36, so either finishes in one 9-minute batch. One tier needs two batches and a single changeover, taking 9 + 3 + 9 = 21 minutes."
+}

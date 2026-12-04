@@ -1,0 +1,24 @@
+{
+  "id": "lookout-trail",
+  "title": "The lookout walk",
+  "category": "Wayfinding",
+  "rule": "The trail map has exactly three routes from the cabin to the lookout. Walking times add along each route. The west route takes 9 then 12 minutes; the hill route takes 7 then 17. The pond route takes 6 minutes to the bridge, then the time on the bridge sign for the rest of the route.",
+  "scenario": "The bridge sign lists {{fact}} minutes from the bridge to the lookout. All routes are open.",
+  "question": "Which route has the shortest total walking time?",
+  "choices": [
+    "Pond route",
+    "West route",
+    "Hill route"
+  ],
+  "facts": {
+    "base": "13",
+    "flip": "17",
+    "hold": "12"
+  },
+  "answers": {
+    "base": 0,
+    "flip": 1,
+    "hold": 0
+  },
+  "explanation": "The west route takes 21 minutes and the hill route takes 24. With 13 or 12 minutes on the sign, the pond route takes 19 or 18 and wins. With 17 on the sign, it takes 23, so west wins."
+}

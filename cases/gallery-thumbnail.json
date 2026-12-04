@@ -1,0 +1,25 @@
+{
+  "id": "gallery-thumbnail",
+  "title": "The gallery contact sheet",
+  "category": "Photography",
+  "rule": "The gallery exports the largest 3:2 landscape rectangle that fits inside the original image and is at most 900 pixels wide. Cropping is allowed; enlargement and padding are forbidden. Both output dimensions must be whole pixels.",
+  "scenario": "A landscape image is 1,200 pixels wide and {{fact}} pixels high.",
+  "question": "What size will the gallery export?",
+  "choices": [
+    "900 × 550",
+    "825 × 550",
+    "1,200 × 800",
+    "900 × 600"
+  ],
+  "facts": {
+    "base": "700",
+    "flip": "550",
+    "hold": "800"
+  },
+  "answers": {
+    "base": 3,
+    "flip": 1,
+    "hold": 3
+  },
+  "explanation": "At heights 700 and 800, the 900 × 600 rectangle fits and reaches the width cap. At height 550 the widest 3:2 rectangle is 825 × 550."
+}

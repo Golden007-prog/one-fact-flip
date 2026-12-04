@@ -1,0 +1,25 @@
+{
+  "id": "sensor-revision",
+  "title": "The footbridge count",
+  "category": "Data cleaning",
+  "rule": "For each sensor and minute, keep only the reading with the highest revision number. Revisions replace earlier readings in full. Add the retained readings across sensors. There are no ties in the supplied rows.",
+  "scenario": "At 09:10, West reports 17 crossings at revision 2 and East reports 9 at revision 1. A second West row for the same minute reports 14 crossings at revision {{fact}}.",
+  "question": "How many crossings enter the combined 09:10 total?",
+  "choices": [
+    "40",
+    "23",
+    "26",
+    "14"
+  ],
+  "facts": {
+    "base": "3",
+    "flip": "1",
+    "hold": "4"
+  },
+  "answers": {
+    "base": 1,
+    "flip": 2,
+    "hold": 1
+  },
+  "explanation": "A West revision of 3 or 4 beats revision 2, retaining 14 for West and 9 for East, which sum to 23. At revision 1 the second West row loses, so 17 + 9 = 26."
+}

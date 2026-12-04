@@ -1,0 +1,25 @@
+{
+  "id": "booklet-fold",
+  "title": "At the zine folding table",
+  "category": "Printmaking",
+  "rule": "One sheet folded down the middle provides four page positions, including any blanks. The booklet has a four-page cover plus 28 pages of text. Add the artwork pages after counting those 32 pages. Use the fewest whole sheets that provide enough positions.",
+  "scenario": "The design adds {{fact}} artwork pages. The cover is printed on the same type of sheet and counts toward the total.",
+  "question": "How many sheets does one booklet use?",
+  "choices": [
+    "8 sheets",
+    "10 sheets",
+    "11 sheets",
+    "9 sheets"
+  ],
+  "facts": {
+    "base": "4",
+    "flip": "5",
+    "hold": "1"
+  },
+  "answers": {
+    "base": 3,
+    "flip": 1,
+    "hold": 3
+  },
+  "explanation": "Four artwork pages make 36 pages, exactly nine sheets. Five make 37, requiring a tenth sheet. One makes 33 pages, still requiring nine sheets with three blank positions."
+}

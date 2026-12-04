@@ -1,0 +1,14 @@
+{
+  "name": "one-fact-flip",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Three versions of one everyday decision for humans and AI.",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node cli.mjs check",
+    "build": "node build.mjs"
+  }
+}

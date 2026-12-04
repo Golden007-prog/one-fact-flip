@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <meta name="description" content="Three versions of one everyday decision. Play a case yourself or test your AI, then see exactly which fact changed the answer.">
+  <title>One Fact Flip</title>
+  <!-- STYLE -->
+</head>
+<body>
+  <a class="skip" href="#game">Skip to case</a>
+  <header class="masthead wrap">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>One Fact Flip</div>
+    <nav aria-label="Project">
+      <button type="button" id="open-library" class="nav-link">Case library <span id="case-count"></span></button>
+      <a class="nav-link" href="https://github.com/Golden007-prog/one-fact-flip">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <h1 id="intro-title">Which detail <em>matters?</em></h1>
+        <p>Make three calls on the same case. Find the fact that changes the answer.</p>
+      </div>
+      <div class="triptych" aria-hidden="true"><span></span><span></span><span></span></div>
+    </section>
+    <section id="game" class="game" aria-labelledby="case-title" tabindex="-1">
+      <div class="case-side">
+        <div class="case-meta"><span id="case-number" class="eyebrow"></span><span class="meta-rule"></span><span id="category" class="eyebrow"></span></div>
+        <h2 id="case-title"></h2>
+        <div id="case-info">
+          <div class="case-block"><h3>The rule</h3><p id="case-rule"></p></div>
+          <div class="case-block scenario-block"><h3>This version</h3><p id="scenario"></p></div>
+          <div class="ai-tools">
+            <button type="button" id="copy-prompt" class="text-button"><span class="copy-icon" aria-hidden="true"></span>Copy AI prompt</button>
+            <span>Try each version in a fresh chat.</span>
+          </div>
+        </div>
+        <div id="reveal" hidden>
+          <div class="case-block"><h3>Why the answer changes</h3><p id="explanation"></p></div>
+          <div class="case-block"><h3>Pair checks</h3><ul id="pair-checks" class="pair-checks"></ul></div>
+        </div>
+      </div>
+      <div class="answer-side">
+        <div id="turn">
+          <div class="turn-line"><h3 id="version" class="eyebrow" tabindex="-1"></h3><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <form id="answer-form">
+            <fieldset><legend id="question"></legend><div id="choices"></div></fieldset>
+            <button type="submit" id="lock" class="primary" disabled><span id="lock-text">Lock answer</span><span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+        <section id="result" aria-labelledby="score-title" hidden>
+          <div class="turn-line"><span class="eyebrow">Case complete</span><span class="meter finished" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <h3 id="score-title" tabindex="-1"></h3>
+          <ol id="breakdown" class="breakdown"></ol>
+          <button id="next-case" type="button" class="primary">Next case <span aria-hidden="true">→</span></button>
+          <div class="result-tools">
+            <button type="button" id="copy-result" class="text-button">Copy result</button>
+            <button type="button" id="replay" class="text-button">Replay case</button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <footer class="footer"><a href="" download="one-fact-flip.html">Save offline</a><a href="https://github.com/Golden007-prog/one-fact-flip/blob/main/CONTRIBUTING.md">Contribute a case <span aria-hidden="true">↗</span></a></footer>
+    <noscript><p>This game uses JavaScript to run the cases on your device. The repository also includes a command-line version.</p></noscript>
+  </main>
+  <dialog id="library" aria-labelledby="library-title">
+    <div class="dialog-head"><h2 id="library-title">Case library</h2><button type="button" id="close-library" class="dismiss" aria-label="Close case library">×</button></div>
+    <p class="library-note">Selecting another case starts a new round.</p>
+    <ul id="case-list" class="case-list"></ul>
+  </dialog>
+  <dialog id="manual-copy" aria-labelledby="copy-title">
+    <div class="dialog-head"><h2 id="copy-title">Copy text</h2><button type="button" id="close-copy" class="dismiss" aria-label="Close copy dialog">×</button></div>
+    <label for="copy-value">Select the text and use your device’s copy command.</label>
+    <textarea id="copy-value" readonly></textarea>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <!-- CASES -->
+  <!-- GAME -->
+</body>
+</html>

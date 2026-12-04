@@ -1,0 +1,24 @@
+{
+  "id": "refund-window",
+  "title": "The museum shop receipt",
+  "category": "Everyday money",
+  "rule": "The museum shop starts the ledger with an 80-credit charge. A 20-credit refund reduces the net charge once its status is POSTED or RECONCILED. A PENDING refund has no ledger effect. There are no other entries.",
+  "scenario": "The refund line currently reads {{fact}}.",
+  "question": "What net charge should the ledger show?",
+  "choices": [
+    "20 credits",
+    "60 credits",
+    "80 credits"
+  ],
+  "facts": {
+    "base": "POSTED",
+    "flip": "PENDING",
+    "hold": "RECONCILED"
+  },
+  "answers": {
+    "base": 1,
+    "flip": 2,
+    "hold": 1
+  },
+  "explanation": "POSTED and RECONCILED both count the same refund once, so the net charge is 80 minus 20, or 60 credits. PENDING leaves the full 80 credits on the ledger."
+}

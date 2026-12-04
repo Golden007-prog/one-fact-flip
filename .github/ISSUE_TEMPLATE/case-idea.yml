@@ -1,0 +1,30 @@
+name: Suggest a decision
+description: Turn a detail from daily life into a three-version puzzle.
+title: "Case idea — "
+body:
+  - type: textarea
+    id: decision
+    attributes:
+      label: What decision should the reader make?
+      description: Include the everyday situation, the question and any rule needed to answer it.
+      placeholder: A library shelves books by number and uses the author's surname to break ties.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: What are the three versions?
+      description: Give the original fact and answer, an edit that changes the answer, and a different edit that preserves it.
+      value: |
+        Original fact and answer:
+        Answer-changing fact and answer:
+        Answer-preserving fact and answer:
+    validations:
+      required: true
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: Why do the answers follow?
+      description: Walk through the decisive step. Use fictional details for examples inspired by your work.
+    validations:
+      required: true

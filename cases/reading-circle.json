@@ -1,0 +1,24 @@
+{
+  "id": "reading-circle",
+  "title": "The reading circle vote",
+  "category": "Games and clubs",
+  "rule": "Fifteen members each cast one ranked ballot. A title needs 8 votes to win. If nobody has 8 first choices, eliminate the title with the fewest first choices and transfer each of its ballots to its next choice.",
+  "scenario": "Elm has 6 first choices, Tide has 5, and Orbit has 4. Of the four Orbit ballots, {{fact}} rank Elm next; all the other Orbit ballots rank Tide next.",
+  "question": "Which title wins?",
+  "choices": [
+    "Tide",
+    "Orbit",
+    "Elm"
+  ],
+  "facts": {
+    "base": "2",
+    "flip": "1",
+    "hold": "3"
+  },
+  "answers": {
+    "base": 2,
+    "flip": 0,
+    "hold": 2
+  },
+  "explanation": "Orbit is eliminated. With two ballots transferring to Elm, Elm wins 8 to 7. With one, Tide wins 8 to 7. With three, Elm wins 9 to 6."
+}

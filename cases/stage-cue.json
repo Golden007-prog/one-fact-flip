@@ -1,0 +1,24 @@
+{
+  "id": "stage-cue",
+  "title": "Lights at the curtain call",
+  "category": "Theatre",
+  "rule": "When several active cues target the same lamp, apply only the cue with the highest numeric priority. If priorities tie, the most recently activated cue wins. Cues stay active until the scene ends.",
+  "scenario": "Three cues target one lamp. Blue started at 19:00 with priority 4. Amber started at 19:01 with priority 6. Green started at 19:02 with priority {{fact}}. They are all active.",
+  "question": "What colour is the lamp?",
+  "choices": [
+    "Green",
+    "Amber",
+    "Blue"
+  ],
+  "facts": {
+    "base": "6",
+    "flip": "5",
+    "hold": "8"
+  },
+  "answers": {
+    "base": 0,
+    "flip": 1,
+    "hold": 0
+  },
+  "explanation": "At priority 6, green ties amber and wins because it started later. At 5, amber has the highest priority. At 8, green wins outright."
+}

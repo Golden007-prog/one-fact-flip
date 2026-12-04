@@ -1,0 +1,25 @@
+{
+  "id": "archive-import",
+  "title": "The touring exhibit log",
+  "category": "Data formats",
+  "rule": "Use the export manifest to interpret the numeric date. The Delhi and London scanners write day/month/year. The Boston scanner writes month/day/year. File each record by the calendar month of that interpreted date.",
+  "scenario": "The manifest names the {{fact}} scanner. The recorded date is 04/05/2026.",
+  "question": "Which archive folder receives the record?",
+  "choices": [
+    "March 2026",
+    "April 2026",
+    "May 2026",
+    "June 2026"
+  ],
+  "facts": {
+    "base": "Delhi",
+    "flip": "Boston",
+    "hold": "London"
+  },
+  "answers": {
+    "base": 2,
+    "flip": 1,
+    "hold": 2
+  },
+  "explanation": "The Delhi and London layouts read 04/05 as 4 May. The Boston layout reads it as April 5. The manifest determines the folder even though the stored date string stays the same."
+}

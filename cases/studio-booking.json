@@ -1,0 +1,25 @@
+{
+  "id": "studio-booking",
+  "title": "The recording studio",
+  "category": "Scheduling",
+  "rule": "Reservations may start only at :00, :15, :30 or :45. Each reservation includes 50 minutes of recording followed immediately by 10 minutes of reset. The next reservation may start exactly when the preceding reservation ends. The studio closes at 12:15; all times are local and on the same day.",
+  "scenario": "The earlier reservation, including its reset, ends at {{fact}}. The rest of the morning is free.",
+  "question": "What is the earliest start time for a full reservation?",
+  "choices": [
+    "10:45",
+    "11:15",
+    "No full reservation fits",
+    "11:00"
+  ],
+  "facts": {
+    "base": "11:00",
+    "flip": "11:01",
+    "hold": "10:57"
+  },
+  "answers": {
+    "base": 3,
+    "flip": 1,
+    "hold": 3
+  },
+  "explanation": "An 11:00 start works after either 11:00 or 10:57 and ends at 12:00. After 11:01 the next allowed start is 11:15, which fits exactly up to closing."
+}

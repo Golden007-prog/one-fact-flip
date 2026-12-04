@@ -1,0 +1,24 @@
+{
+  "id": "library-shelf",
+  "title": "A place on the shelf",
+  "category": "Libraries",
+  "rule": "The library sorts call numbers by numerical value, treating digits after the point as a decimal fraction. If two numbers are equal, sort their authors alphabetically by surname.",
+  "scenario": "Two books are already shelved: Lin at 512.50 and Ito at 512.51. A book by Patel arrives with call number {{fact}}.",
+  "question": "Where does Patel's book belong?",
+  "choices": [
+    "After Ito",
+    "Before Lin",
+    "Between Lin and Ito"
+  ],
+  "facts": {
+    "base": "512.500",
+    "flip": "512.510",
+    "hold": "512.509"
+  },
+  "answers": {
+    "base": 2,
+    "flip": 0,
+    "hold": 2
+  },
+  "explanation": "512.500 equals Lin's 512.50, so Patel follows Lin and precedes Ito. 512.510 equals Ito's 512.51, so Patel follows Ito. 512.509 lies strictly between the two existing numbers."
+}

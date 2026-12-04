@@ -1,0 +1,24 @@
+{
+  "id": "caption-selection",
+  "title": "Film night at the club",
+  "category": "Media accessibility",
+  "rule": "The club requires captions containing both dialogue and sound cues. Discard any track missing either. Among eligible tracks, prefer Brazilian Portuguese first, then any other Portuguese, then English.",
+  "scenario": "Track A is Brazilian Portuguese and contains {{fact}}. Track B is European Portuguese with dialogue and sound cues. Track C is English with dialogue and sound cues.",
+  "question": "Which track should the projectionist select?",
+  "choices": [
+    "Track C",
+    "Track A",
+    "Track B"
+  ],
+  "facts": {
+    "base": "dialogue, speaker names and sound cues",
+    "flip": "dialogue and speaker names only",
+    "hold": "dialogue and sound cues only"
+  },
+  "answers": {
+    "base": 1,
+    "flip": 2,
+    "hold": 1
+  },
+  "explanation": "Track A qualifies when it has dialogue and sound cues, with or without speaker names. Without sound cues it is discarded. Track B then wins on the language preference ahead of Track C."
+}

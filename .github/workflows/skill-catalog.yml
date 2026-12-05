@@ -1,0 +1,44 @@
+name: Check public skill installs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'toolbox/skills/**'
+      - '.github/workflows/skill-catalog.yml'
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install ten skills from their public repositories
+        env:
+          DISABLE_TELEMETRY: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          names=(
+            trace-readme-command
+            compose-env-trace
+            check-ci-path-coverage
+            check-cli-examples
+            explain-fixture-bytes
+            rehearse-package-exports
+            verify-config-rename
+            replay-merge-patch
+            prove-env-cache-input
+            witness-plural-branches
+          )
+          for skill in "${names[@]}"; do
+            npx --yes skills@1.10.1 add "Golden007-prog/$skill" --skill "$skill" -g -a codex claude-code antigravity gemini-cli cursor --copy -y
+            for root in .agents/skills .claude/skills .gemini/config/skills; do
+              test -s "$HOME/$root/$skill/SKILL.md"
+              test -d "$HOME/$root/$skill/scripts"
+              test -d "$HOME/$root/$skill/examples"
+            done
+          done

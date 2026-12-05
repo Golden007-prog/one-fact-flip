@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-05",
+  "model": "claude-haiku-5-5",
+  "task": "Single batch, 10 intended distinct labels plus two NONE controls, expected labels withheld from model.",
+  "method": "Classify synthetic prompts using only the skill names and descriptions in one request. A strong result here can coexist with poor routing on different or ambiguous prompts.",
+  "assistant_text": "```json\n[\"explain-fixture-bytes\", \"witness-plural-branches\", \"trace-readme-command\", \"NONE\", \"replay-merge-patch\", \"compose-env-trace\", \"check-ci-path-coverage\", \"check-cli-examples\", \"rehearse-package-exports\", \"NONE\", \"prove-env-cache-input\", \"verify-config-rename\"]\n```",
+  "scoring_rule": "Strip the single Markdown code fence, parse the JSON array, compare each label at its original position with the preregistered answer key.",
+  "strict_unfenced_json": false,
+  "model_usage": {
+    "input_tokens": 1459,
+    "output_tokens": 444,
+    "thinking_tokens": 324,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "console_estimated_cost_usd": 0.00037,
+  "cases": [
+    {
+      "id": 1,
+      "prompt": "Our Linux parser assertion fails; Git says the sample is clean on my Windows laptop. Can you show the first byte that differs from the committed copy?",
+      "expected": "explain-fixture-bytes",
+      "observed": "explain-fixture-bytes"
+    },
+    {
+      "id": 2,
+      "prompt": "The caption says ‘you came 2nd’. Which integer should our translator enter to actually exercise each English ordinal branch?",
+      "expected": "witness-plural-branches",
+      "observed": "witness-plural-branches"
+    },
+    {
+      "id": 3,
+      "prompt": "The onboarding snippet changes directory and then says to run the preview script. Is the script declared in the package people will actually be in?",
+      "expected": "trace-readme-command",
+      "observed": "trace-readme-command"
+    },
+    {
+      "id": 4,
+      "prompt": "Write a warm release announcement in French from these notes.",
+      "expected": "NONE",
+      "observed": "NONE"
+    },
+    {
+      "id": 5,
+      "prompt": "I removed a setting in our PATCH request and the server retained it; sending null removed it. Can you show the before and after objects for the nested field?",
+      "expected": "replay-merge-patch",
+      "observed": "replay-merge-patch"
+    },
+    {
+      "id": 6,
+      "prompt": "A teammate has APP_PORT empty in their shell, and an env file sets 8000. Explain what the container gets from this sample and which line picked it.",
+      "expected": "compose-env-trace",
+      "observed": "compose-env-trace"
+    },
+    {
+      "id": 7,
+      "prompt": "A PR moves a package to apps/catalog and the frontend workflow stops showing up. Which changed paths would its include and exclude rules accept?",
+      "expected": "check-ci-path-coverage",
+      "observed": "check-ci-path-coverage"
+    },
+    {
+      "id": 8,
+      "prompt": "The release guide still shows ‘tool render --colour’. Did that flag survive in the recorded help for this particular subcommand?",
+      "expected": "check-cli-examples",
+      "observed": "check-cli-examples"
+    },
+    {
+      "id": 9,
+      "prompt": "Before we ship the next tarball, do the imports and executable entry points our downstream example uses still exist in what users actually install?",
+      "expected": "rehearse-package-exports",
+      "observed": "rehearse-package-exports"
+    },
+    {
+      "id": 10,
+      "prompt": "I need help improving SQL query runtime. Suggest an index after inspecting my query plan.",
+      "expected": "NONE",
+      "observed": "NONE"
+    },
+    {
+      "id": 11,
+      "prompt": "Changing a synthetic build-time variable leaves turbo serving the same result. Compare these two dry-run task hashes, including the dependent build.",
+      "expected": "prove-env-cache-input",
+      "observed": "prove-env-cache-input"
+    },
+    {
+      "id": 12,
+      "prompt": "We switched from maxRetries to retryLimit. Does the old spelling still load when its value is zero, and which key does saving the config emit?",
+      "expected": "verify-config-rename",
+      "observed": "verify-config-rename"
+    }
+  ],
+  "catalog": [
+    {
+      "name": "check-ci-path-coverage",
+      "description": "Trace GitHub Actions paths and paths-ignore filters against a supplied changed-file list. Use when CI skipped a PR, a monorepo path moved, an ordered exclusion hides a test, or a required workflow might miss a file."
+    },
+    {
+      "name": "check-cli-examples",
+      "description": "Audit README CLI examples against saved, versioned help output for each subcommand. Use when a CLI release changes an option or alias, documentation drifts, or a maintainer asks which example lines need review."
+    },
+    {
+      "name": "compose-env-trace",
+      "description": "Explain which declaration supplies one Docker Compose variable using a synthetic fixture. Use when diagnosing shell versus env-file precedence, a blank service variable, or a default that changes when an environment variable is unset."
+    },
+    {
+      "name": "explain-fixture-bytes",
+      "description": "Diagnose a failing byte-sensitive fixture by comparing the original Git blob and the checked-out file, or two supplied files. Use for suspected CRLF, BOM, encoding or final-newline differences in parser tests and snapshots."
+    },
+    {
+      "name": "prove-env-cache-input",
+      "description": "Compare two Turborepo dry-run task-hash snapshots to investigate whether a synthetic environment input participates in caching. Use during monorepo cache reviews, especially when a downstream task changes alongside a dependency or passthrough variables are involved."
+    },
+    {
+      "name": "rehearse-package-exports",
+      "description": "Before an npm release, compare two npm pack inventories with the imports, declaration paths, and commands downstream users rely on. Use when export maps, files lists, package formats, type declarations, or bin entries change and the maintainer needs evidence from both versions."
+    },
+    {
+      "name": "replay-merge-patch",
+      "description": "Replay RFC 7396 JSON Merge Patch against a supplied resource or generate missing-versus-null fixtures for a nested object field. Use when debugging a PATCH payload that clears a field, replaces a list, or changes behavior between SDKs."
+    },
+    {
+      "name": "trace-readme-command",
+      "description": "Trace fenced npm run commands in setup documentation to the package.json that owns each script, including simple cd changes and explicit npm workspace selectors. Use when checking a quickstart or investigating a documented missing-script error."
+    },
+    {
+      "name": "verify-config-rename",
+      "description": "Verify a configuration-key rename against actual adapter reads, canonical writes, and second reads. Use for alias migrations, silent false or zero fallbacks, precedence conflicts, and old config compatibility reviews."
+    },
+    {
+      "name": "witness-plural-branches",
+      "description": "Find concrete counts that reach ICU plural or selectordinal message branches for a named locale. Use when reviewing unreachable-looking message cases, exact selectors that shadow plural categories, plural offsets, or translation QA samples."
+    }
+  ]
+}

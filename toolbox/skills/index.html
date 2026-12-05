@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ten open-source coding-agent skills for debugging everyday developer problems. Find your task, install a skill across projects, and contribute a regression case.">
+<title>Developer Skills | Open Toolbox</title><link rel="stylesheet" href="../style.css">
+<style>
+.projects{grid-template-columns:repeat(auto-fit,minmax(min(100%,27rem),1fr))}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .88rem/1.55 Consolas,monospace;background:#efeee5;padding:1rem;border-radius:3px}
+details p{max-width:60rem} details .prompt{font-style:italic} .setup{max-width:58rem} .setup p{margin-bottom:.85rem}
+.group{padding-bottom:1.6rem}.links{flex-wrap:wrap} article .name{overflow-wrap:anywhere}
+</style></head><body>
+<a class="skip" href="#catalog">Skip to skills</a>
+<header><div class="frame top"><a class="back" href="../">← Open Toolbox</a><span>Developer skills</span></div></header>
+<main class="frame">
+<div class="intro"><h1>Developer skills</h1><p>Pick a question from your workday. Give your coding agent the skill and a small sample from your project. Every repository includes an offline checker and examples you can run yourself.</p></div>
+<nav aria-label="On this page"><ul><li><a href="#catalog">Find a skill</a></li><li><a href="#setup">Install across projects</a></li><li><a href="#contribute">Contribute a case</a></li></ul></nav>
+<section class="group" id="catalog" aria-labelledby="catalog-title"><h2 id="catalog-title">What are you debugging?</h2>
+<ul class="projects">
+<li><article><p class="name">trace-readme-command</p><h3><a href="https://github.com/Golden007-prog/trace-readme-command">Which package owns this README command?</a></h3><p>Trace an npm quickstart from a README line through cd and workspace selection to the package script it calls.</p>
+<details><summary>Install and try a prompt</summary><pre><code>npx --yes skills@1.10.1 add Golden007-prog/trace-readme-command --skill trace-readme-command -g -a codex claude-code antigravity gemini-cli cursor --copy</code></pre><p class="prompt">Trace the setup instructions in this README. Where does the documented npm script actually live?</p></details>
+<div class="links"><a href="https://github.com/Golden007-prog/trace-readme-command/tree/main/skills/trace-readme-command/examples">Example files</a><a href="https://github.com/Golden007-prog/trace-readme-command/actions">Test runs</a></div></article></li>
+<li><article><p class="name">compose-env-trace</p><h3><a href="https://github.com/Golden007-prog/compose-env-trace">Why did my container get this value?</a></h3><p>Explain which Docker Compose declaration won, from variable interpolation to the container environment, with synthetic values.</p>
+<details><summary>Install and try a prompt</summary><pre><code>npx --yes skills@1.10.1 add Golden007-prog/compose-env-trace --skill compose-env-trace -g -a codex claude-code antigravity gemini-cli cursor --copy</code></pre><p class="prompt">Walk through this synthetic Compose example. Which declaration wins if the shell value is empty?</p></details>
+<div class="links"><a href="https://github.com/Golden007-prog/compose-env-trace/tree/main/skills/compose-env-trace/examples">Example files</a><a href="https://github.com/Golden007-prog/compose-env-trace/actions">Test runs</a></div></article></li>
+<li><article><p class="name">check-ci-path-coverage</p><h3><a href="https://github.com/Golden007-prog/check-ci-path-coverage">Will this change trigger CI?</a></h3><p>Replay GitHub Actions path filters against changed filenames and see which rule chose each path.</p>
+<details><summary>Install and try a prompt</summary><pre><code>npx --yes skills@1.10.1 add Golden007-prog/check-ci-path-coverage --skill check-ci-path-coverage -g -a codex claude-code antigravity gemini-cli cursor --copy</code></pre><p class="prompt">Here are the workflow path rules and the files in my PR. Which matching rule decides each path?</p></details>
+<div class="links"><a href="https://github.com/Golden007-prog/check-ci-path-coverage/tree/main/skills/check-ci-path-coverage/examples">Example files</a><a href="https://github.com/Golden007-prog/check-ci-path-coverage/actions">Test runs</a></div></article></li>
+<li><article><p class="name">check-cli-examples</p><h3><a href="https://github.com/Golden007-prog/check-cli-examples">Which CLI flag in the docs went stale?</a></h3><p>Find stale flags in Markdown examples against saved per-command help, with line numbers and no shell execution.</p>
+<details><summary>Install and try a prompt</summary><pre><code>npx --yes skills@1.10.1 add Golden007-prog/check-cli-examples --skill check-cli-examples -g -a codex claude-code antigravity gemini-cli cursor --copy</code></pre><p class="prompt">Compare these README examples with the saved help for each subcommand. Which flags need another look?</p></details>
+<div class="links"><a href="https://github.com/Golden007-prog/check-cli-examples/tree/main/skills/check-cli-examples/examples">Example files</a><a href="https://github.com/Golden007-prog/check-cli-examples/actions">Test runs</a></div></article></li>
+<li><article><p class="name">explain-fixture-bytes</p><h3><a href="https://github.com/Golden007-prog/explain-fixture-bytes">Why does this fixture fail only on Windows?</a></h3><p>Compare a test fixture's Git bytes with its checkout and show the first difference, BOM and line endings.</p>
+<details><summary>Install and try a prompt</summary><pre><code>npx --yes skills@1.10.1 add Golden007-prog/explain-fixture-bytes --skill explain-fixture-bytes -g -a codex claude-code antigravity gemini-cli cursor --copy</code></pre><p class="prompt">Compare this tracked fixture with my checkout. Give me the first differing byte and both line endings.</p></details>
+<div class="links"><a href="https://github.com/Golden007-prog/explain-fixture-bytes/tree/main/skills/explain-fixture-bytes/examples">Example files</a><a href="https://github.com/Golden007-prog/explain-fixture-bytes/actions">Test runs</a></div></article></li>
+<li><article><p class="name">rehearse-package-exports</p><h3><a href="https://github.com/Golden007-prog/rehearse-package-exports">Will these imports survive my npm release?</a></h3><p>Compare two npm package artifacts against the imports, bins and type paths a consumer depends on.</p>
+<details><summary>Install and try a prompt</summary><pre><code>npx --yes skills@1.10.1 add Golden007-prog/rehearse-package-exports --skill rehearse-package-exports -g -a codex claude-code antigravity gemini-cli cursor --copy</code></pre><p class="prompt">Which of our documented consumer imports, type files and commands still exist in the two packed releases?</p></details>
+<div class="links"><a href="https://github.com/Golden007-prog/rehearse-package-exports/tree/main/skills/rehearse-package-exports/examples">Example files</a><a href="https://github.com/Golden007-prog/rehearse-package-exports/actions">Test runs</a></div></article></li>
+<li><article><p class="name">verify-config-rename</p><h3><a href="https://github.com/Golden007-prog/verify-config-rename">Does the old config still work?</a></h3><p>Test a config key rename against old and new inputs, conflicting values, omission and write-back behavior.</p>
+<details><summary>Install and try a prompt</summary><pre><code>npx --yes skills@1.10.1 add Golden007-prog/verify-config-rename --skill verify-config-rename -g -a codex claude-code antigravity gemini-cli cursor --copy</code></pre><p class="prompt">Show what this migration does when only the old key is supplied, when both conflict, and when the value is false.</p></details>
+<div class="links"><a href="https://github.com/Golden007-prog/verify-config-rename/tree/main/skills/verify-config-rename/examples">Example files</a><a href="https://github.com/Golden007-prog/verify-config-rename/actions">Test runs</a></div></article></li>
+<li><article><p class="name">replay-merge-patch</p><h3><a href="https://github.com/Golden007-prog/replay-merge-patch">Does this PATCH preserve or delete the field?</a></h3><p>Replay RFC 7396 JSON Merge Patch and turn missing, null, false, zero and empty-array cases into regression fixtures.</p>
+<details><summary>Install and try a prompt</summary><pre><code>npx --yes skills@1.10.1 add Golden007-prog/replay-merge-patch --skill replay-merge-patch -g -a codex claude-code antigravity gemini-cli cursor --copy</code></pre><p class="prompt">Replay this JSON Merge Patch on my sample document. Give me fixtures for an omitted field and a null field.</p></details>
+<div class="links"><a href="https://github.com/Golden007-prog/replay-merge-patch/tree/main/skills/replay-merge-patch/examples">Example files</a><a href="https://github.com/Golden007-prog/replay-merge-patch/actions">Test runs</a></div></article></li>
+<li><article><p class="name">prove-env-cache-input</p><h3><a href="https://github.com/Golden007-prog/prove-env-cache-input">Does this variable change the build cache key?</a></h3><p>Compare Turborepo task hashes across a controlled environment-variable change using saved dry-run snapshots.</p>
+<details><summary>Install and try a prompt</summary><pre><code>npx --yes skills@1.10.1 add Golden007-prog/prove-env-cache-input --skill prove-env-cache-input -g -a codex claude-code antigravity gemini-cli cursor --copy</code></pre><p class="prompt">I captured two Turbo dry runs and changed one synthetic variable. Which task hashes changed?</p></details>
+<div class="links"><a href="https://github.com/Golden007-prog/prove-env-cache-input/tree/main/skills/prove-env-cache-input/examples">Example files</a><a href="https://github.com/Golden007-prog/prove-env-cache-input/actions">Test runs</a></div></article></li>
+<li><article><p class="name">witness-plural-branches</p><h3><a href="https://github.com/Golden007-prog/witness-plural-branches">Which numbers reach each translation branch?</a></h3><p>Find concrete numbers that reach ICU plural branches in a chosen locale, including exact selectors and offsets.</p>
+<details><summary>Install and try a prompt</summary><pre><code>npx --yes skills@1.10.1 add Golden007-prog/witness-plural-branches --skill witness-plural-branches -g -a codex claude-code antigravity gemini-cli cursor --copy</code></pre><p class="prompt">Our English invitation has offset 1, exact 0 and exact 1. Which counts exercise one and other?</p></details>
+<div class="links"><a href="https://github.com/Golden007-prog/witness-plural-branches/tree/main/skills/witness-plural-branches/examples">Example files</a><a href="https://github.com/Golden007-prog/witness-plural-branches/actions">Test runs</a></div></article></li>
+</ul></section>
+<section class="group setup" id="setup"><h2>Install across projects</h2>
+<p>Use Git and Node.js 22.20 or newer. Each install command copies one skill into the current user's skill folders for Codex, Claude Code, Antigravity, Gemini CLI and Cursor. Open a fresh local agent session after installation. In Codex type <code>$trace-readme-command</code>. In Claude Code or Antigravity CLI type <code>/trace-readme-command</code>.</p>
+<p>Choose only the clients you use after <code>-a</code>. Omit <code>-g</code> for a project-local install. A separate machine, WSL environment or hosted agent session has its own setup. For a manual install, copy the entire <code>skills/&lt;name&gt;</code> directory from the repository into the client's skills folder.</p>
+<details><summary>Install all ten with PowerShell</summary><pre><code>$skillNames = @(
+  'trace-readme-command',
+  'compose-env-trace',
+  'check-ci-path-coverage',
+  'check-cli-examples',
+  'explain-fixture-bytes',
+  'rehearse-package-exports',
+  'verify-config-rename',
+  'replay-merge-patch',
+  'prove-env-cache-input',
+  'witness-plural-branches'
+)
+foreach ($skillName in $skillNames) {
+  npx --yes skills@1.10.1 add "Golden007-prog/$skillName" --skill $skillName -g -a codex claude-code antigravity gemini-cli cursor --copy -y
+  if ($LASTEXITCODE -ne 0) { throw "Installation failed for $skillName" }
+}
+npx --yes skills@1.10.1 ls -g</code></pre></details>
+<p><a href="https://learn.chatgpt.com/docs/build-skills">Codex discovery</a> · <a href="https://code.claude.com/docs/en/skills">Claude Code discovery</a> · <a href="https://antigravity.google/docs/skills">Antigravity discovery</a> · <a href="https://github.com/vercel-labs/skills/blob/main/docs/agents.md">Other clients and folders</a></p></section>
+<section class="group setup" id="contribute"><h2>Contribute a case</h2><p>Start with a surprising result from your own project. Reduce it to a shareable input, add the expected result and run the repository's tests. Each README explains which examples would expand its coverage. A single well-explained edge case makes a good first pull request.</p></section>
+<section class="group setup" id="evidence"><h2>How we chose and tested the skills</h2><p>We selected recurring maintenance tasks where a developer can check the answer against files, fixtures or recorded tool output. The order reflects our judgment about audience and ease of trying a first case. Each repository links to related tools and the behavior it checks.</p>
+<p>In one December 5, 2026 routing trial, Claude Haiku 5.5 selected the expected skill for ten sample requests and returned no match for two controls. The input contained names and descriptions. CI separately installs the skills and tests their offline helpers. <a href="routing-trial.json">See all prompts, expected labels, output and token use</a> · <a href="https://github.com/Golden007-prog/one-fact-flip/actions/workflows/skill-catalog.yml">Check public installs</a></p></section></main><footer><div class="frame"><a href="../">Back to the browser tools</a></div></footer></body></html>

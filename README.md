@@ -6,6 +6,8 @@ Play three versions of an everyday decision. In one, a small edit changes the ri
 
 **[Play in your browser](https://golden007-prog.github.io/one-fact-flip/)** · [Try the library puzzle](https://golden007-prog.github.io/one-fact-flip/#library-shelf) · [Contribute a case](CONTRIBUTING.md)
 
+Looking for another task? [Browse the Open Toolbox](https://golden007-prog.github.io/one-fact-flip/toolbox/) for nine companion projects, from subtitle repair to prompt-cost estimates.
+
 ## Try one here
 
 A shop charged 80 credits. A 20-credit refund reduces the charge as soon as it is posted. Reconciliation confirms a posted refund. Pending refunds are still waiting to post.
